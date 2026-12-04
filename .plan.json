@@ -1,0 +1,104 @@
+{
+  "version": 1,
+  "language": "de",
+  "understanding": {
+    "summary": "Der Wunsch lautet nur „test“. Ich baue daher eine einfache Testverwaltung: Testfälle mit Titel, Beschreibung, Priorität, Ausführungsdatum, Ergebnis (offen, bestanden, fehlgeschlagen), Tester mit Namen und E-Mail sowie Bemerkungen. Ein Dashboard zeigt, welche Testfälle noch offen sind und wie die Ergebnisse verteilt sind.",
+    "outside_users": [],
+    "roles": [
+      "Tester",
+      "Testleitung"
+    ],
+    "main_tasks": [
+      "Testfälle erfassen",
+      "Testergebnisse eintragen",
+      "Offene Testfälle im Blick behalten"
+    ],
+    "platform_roles": [
+      {
+        "persona": "Tester",
+        "role": "standard",
+        "apps": [
+          "testfaelle"
+        ]
+      },
+      {
+        "persona": "Testleitung",
+        "role": "datenverarbeitung",
+        "apps": [
+          "testfaelle"
+        ]
+      }
+    ],
+    "wish_kind": "plain",
+    "wish_signals": []
+  },
+  "flows": [
+    {
+      "slug": "testergebnis-eintragen",
+      "label": {
+        "de": "Testergebnis eintragen",
+        "en": "Record test result"
+      },
+      "description": "Die Testleitung wählt einen offenen Testfall und trägt Ergebnis, Ausführungsdatum, Tester und Bemerkungen ein.",
+      "priority": "must",
+      "writes": [
+        {
+          "entity": "testfaelle",
+          "op": "update",
+          "when": "always",
+          "fields": {
+            "ergebnis": "user",
+            "ausfuehrungsdatum": "derived:today",
+            "tester_vorname": "user",
+            "tester_nachname": "user",
+            "tester_email": "user",
+            "bemerkungen": "user"
+          },
+          "multiple": false,
+          "needs": {}
+        }
+      ],
+      "required": [],
+      "brief": "# Flow `testergebnis-eintragen` — Testergebnis eintragen\nDie Testleitung wählt einen offenen Testfall und trägt Ergebnis, Ausführungsdatum, Tester und Bemerkungen ein.\n\n## Your hook — import it, never rebuild what it owns\n`import { useTestergebnisEintragenFlow } from '@/lib/journey/flows/TestergebnisEintragen';` — generated from the Schreibliste below. It OWNS the form(s), one record search per picked field (columns and filter from the plan) and the submit plan with every fixed and derived value. You compose: `flow.forms.<entity>` for <Bound>/<Field>, `{...flow.picks.<field>.select} {...flow.pick('<field>')}` (or `flow.pickMany` for a multi pick) for <EntitySelectStep>, `flow.validateStep(n)` in StepNav.onNext, `flow.submit` + `flow.formList` for SummaryStep/SuccessStep, `flow.reset()`; what the hook does not own reads through its door `flow.port` — availability `useOccupancy(flow.port, '<entity>', { resource })`, a count `useRecordCount(flow.port, …)` — never import servicePort next to the hook. Options: `steps` (field → step), `items` (how a hit reads, per pick), `initial`, `messages`. The hook's docblock in .lane-context.md shows the exact call. This flow CHANGES a record of `testfaelle`: `{...flow.picks.testfaelle.select} {...flow.pick('testfaelle')}` picks it, the hook prefills the form with its current values and updates THAT record — never a create step, never a list from useDashboardData. Never import servicePort, useStepForm, useJourneySubmit, useRecordSearch or useDashboardData in this page — check-intents refuses a page that uses the hook and any of them.\n\n## Steps (in this order)\n1. Offenen Testfall aus der Liste wählen\n2. Ergebnis (Bestanden oder Fehlgeschlagen) festlegen\n3. Vor- und Nachname sowie E-Mail des Testers eintragen\n4. Bemerkungen zum Testlauf erfassen\n\n## Schreibliste — the ONLY writes this flow makes (the gate compares your plan steps with this list)\n- updates `testfaelle`:\n    - `ergebnis`: the user enters it (bind it through the layer: form.field/…)\n    - `ausfuehrungsdatum`: derived: today() — set it in the plan step, never ask\n    - `tester_vorname`: the user enters it (bind it through the layer: form.field/…)\n    - `tester_nachname`: the user enters it (bind it through the layer: form.field/…)\n    - `tester_email`: the user enters it (bind it through the layer: form.field/…)\n    - `bemerkungen`: the user enters it (bind it through the layer: form.field/…)\n\n## Reads\n- `testfaelle` columns titel, prioritaet, ergebnis, beschreibung\n\n## Success page\n- shows: `testfaelle.titel`, `testfaelle.ergebnis`\n"
+    }
+  ],
+  "public_pages": [],
+  "tools": [],
+  "covered_by_platform": [
+    {
+      "wish": "Testfälle anlegen, ändern und löschen",
+      "feature": "record_form"
+    },
+    {
+      "wish": "Testfälle suchen und nach Priorität oder Ergebnis filtern",
+      "feature": "search_filter"
+    },
+    {
+      "wish": "Überblick, wie viele Testfälle bestanden oder fehlgeschlagen sind",
+      "feature": "distribution_view"
+    }
+  ],
+  "ownership": {
+    "testfaelle": {
+      "ergebnis": "intent:testergebnis-eintragen",
+      "ausfuehrungsdatum": "intent:testergebnis-eintragen",
+      "tester_vorname": "intent:testergebnis-eintragen",
+      "tester_nachname": "intent:testergebnis-eintragen",
+      "tester_email": "intent:testergebnis-eintragen",
+      "bemerkungen": "intent:testergebnis-eintragen"
+    }
+  },
+  "dashboard": {
+    "focus": [
+      "Offene Testfälle",
+      "Fehlgeschlagene Testfälle",
+      "Testfälle mit hoher Priorität"
+    ],
+    "hints": [
+      "Ergebnis ist ein Auswahlfeld mit Offen, Bestanden und Fehlgeschlagen",
+      "Priorität zeigt Niedrig, Mittel und Hoch"
+    ],
+    "writes": [],
+    "wishes": []
+  }
+}

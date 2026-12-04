@@ -1,0 +1,11 @@
+{
+  "TestfaelleDialog.tsx": {
+    "titel": "z. B. Login mit falschem Passwort",
+    "beschreibung": "Was wird getestet?",
+    "ausfuehrungsdatum": "Wann wird getestet?",
+    "tester_vorname": "z. B. Anna",
+    "tester_nachname": "z. B. Müller",
+    "tester_email": "z. B. anna@firma.de",
+    "bemerkungen": "Weitere Hinweise zum Test"
+  }
+}

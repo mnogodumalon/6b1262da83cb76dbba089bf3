@@ -1,0 +1,21 @@
+{
+  "pages": {
+    "en": {
+      "Alle Testfälle sind abgeschlossen — gut gemacht.": "All test cases are completed — well done.",
+      "Bestehensquote": "Pass rate",
+      "Ergebnis eintragen": "Enter result",
+      "Fehlgeschlagen: {0} — das braucht jetzt Aufmerksamkeit.": "Failed: {0} — this needs attention now.",
+      "Hohe Priorität offen": "High priority open",
+      "Hohe Priorität — noch offen": "High priority — still open",
+      "Keine offenen Testfälle mit hoher Priorität.": "No open high-priority test cases.",
+      "Lege deinen ersten Testfall an.": "Create your first test case.",
+      "Neuer Testfall": "New test case",
+      "Noch offen: {0}.": "Still open: {0}.",
+      "Priorität": "Priority",
+      "Testfälle nach Priorität": "Test cases by priority",
+      "Wichtig und noch offen: {0}.": "Important and still open: {0}.",
+      "Überfällig": "Overdue"
+    }
+  },
+  "v": 1
+}

@@ -1,0 +1,12 @@
+{
+  "entities": {
+    "Testfälle": {
+      "placeholders_set": 7,
+      "defaults_keys": [
+        "ergebnis"
+      ],
+      "computed_keys": [],
+      "reason": "Keine Formeln, da es keine numerischen Felder oder Datumspaare gibt; Ergebnis startet als Offen."
+    }
+  }
+}
